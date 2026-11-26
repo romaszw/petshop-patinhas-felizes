@@ -1,52 +1,48 @@
-# 🐾 Patinhas Felizes – Site de Petshop (Fase 1)
+# 🐾 Patinhas Felizes – Site de Petshop (Fase 2)
 
 Projeto da disciplina **Fundamentos de Sistemas Web**.
-Site estático desenvolvido apenas com **HTML5**, sem CSS, Bootstrap ou JavaScript (que serão trabalhados na Fase 2).
-
 **Autor:** Ramario L. Rodrigues
 
 🔗 **Site publicado:** https://romaszw.github.io/petshop-patinhas-felizes/
 
-## Funcionalidades
+Nesta fase o site da Fase 1 ganhou **Bootstrap 5**, **CSS próprio** (tema branco, azul e rosa), **JavaScript**, formulário de **cadastro de cliente e pet**, **agendamento** de banho e tosa e recursos de **acessibilidade**.
+
+## Páginas e funcionalidades
 
 | Página | Arquivo | O que faz |
 |---|---|---|
-| Início | `index.html` | Apresenta o petshop, as categorias e a tele-busca, com links para as demais páginas. |
-| Produtos | `produtos.html` | Mostra 3 categorias (Alimentação, Higiene e Beleza, Brinquedos e Acessórios), com 2 produtos cada: foto, descrição e valor. |
-| Serviços | `servicos.html` | Tabela com descrição, valor e indicação de tele-busca (Sim/Não) de cada serviço. |
-| Contato | `contato.html` | Endereço, telefone, e-mail e horário de funcionamento. |
+| Início | `index.html` | Carrossel com 3 destaques, saudação conforme a hora (bom dia/tarde/noite) e cartões de atalho. |
+| Produtos | `produtos.html` | 3 categorias com 2 produtos cada (foto, descrição e valor) e filtro por categoria. |
+| Serviços | `servicos.html` | Banho e tosa com valor por porte e informação de tele-busca. |
+| Agendar | `agendamento.html` | Cadastro do cliente e do pet, escolha do serviço, método (tele-busca ou entrega no local) e data/horário pelo calendário. |
+| Contato | `contato.html` | Endereço, telefone, e-mail e horários. |
 
-Todas as páginas têm **cabeçalho** (nome, informações e menu de navegação) e **rodapé** (autoria, contato e links de navegação).
+Em todas as páginas: relógio, aviso **Aberto/Fechado agora** (calculado pelo horário de funcionamento) e botões de acessibilidade.
 
-## Estrutura de pastas
+## Estrutura de arquivos
 
 ```
-petshop-patinhas-felizes/
-├── index.html
-├── produtos.html
-├── servicos.html
-├── contato.html
-├── README.md
-├── img/            # imagens dos produtos (SVG)
-└── css/
-    └── estilo.css  # tema branco, azul e rosa (usado na Fase 2)
+├── index.html, produtos.html, servicos.html, agendamento.html, contato.html
+├── css/estilo.css   # tema e ajustes sobre o Bootstrap
+├── js/app.js        # todas as funções JavaScript (comentadas)
+└── img/             # banners do carrossel e imagens dos produtos (SVG)
 ```
 
-## Como visualizar
+## Formulário e agendamento
 
-Acesse o link do site publicado acima ou baixe os arquivos e abra o `index.html` em qualquer navegador.
+- Campos: nome, CPF, data de nascimento, sexo (radio), telefone, e-mail, CEP, endereço; nome, espécie, raça, idade (number), porte do pet; checkboxes, textarea, serviço, método, data (calendário) e horário.
+- Atributos usados: `required`, `placeholder`, `type` (email, tel, number, date), `min`/`max`, `maxlength`, `autocomplete`, `inputmode`.
+- JavaScript: máscaras de CPF, telefone e CEP; validação do CPF; calendário que bloqueia domingos e dias passados; horários gerados conforme o dia (sábado até 17h; horários que já passaram não aparecem); valor estimado por serviço e porte; resumo do agendamento na tela.
+- Não há servidor: os dados ficam apenas no navegador (`localStorage`).
 
-## Como publicar no GitHub Pages
+## Acessibilidade (deficientes visuais)
 
-1. Envie todos os arquivos e pastas para um repositório no GitHub.
-2. Abra **Settings → Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**, selecione a branch `main` e a pasta `/ (root)` e clique em **Save**.
-4. Aguarde alguns minutos para o site ficar disponível.
+- Atributo `alt` descritivo em todas as imagens, inclusive nos slides do carrossel.
+- Link "Pular para o conteúdo principal" para teclado e leitores de tela.
+- Todos os campos com `label`; mensagens com `aria-live`; resumo do agendamento anunciado ao ser exibido.
+- Botões **A-** / **A+** (tamanho da letra) e **Alto contraste**, com a escolha lembrada no navegador.
+- Foco visível, cores com bom contraste e idioma da página declarado (`lang="pt-BR"`).
 
-## Fase 2: ativando as cores
+## Como publicar
 
-O arquivo `css/estilo.css` já traz o tema branco, azul e rosa. Para aplicá-lo, remova os comentários da linha abaixo no `<head>` de cada página HTML:
-
-```html
-<!-- <link rel="stylesheet" href="css/estilo.css"> -->
-```
+Envie todos os arquivos e pastas para o repositório e ative o GitHub Pages em **Settings → Pages** (branch `main`, pasta `/ (root)`).
